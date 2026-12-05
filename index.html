@@ -266,7 +266,7 @@ const GIFT = {
   title: "Jeff's Garage",                    // name shown at the top
   welcomeTitle: "Welcome to your garage, Jeff!",
   message: "A little place to keep track of every car in your collection.\n\nAdd your cars with a photo, see what the collection is worth, and keep a wishlist for the ones still out there.\n\nEnjoy the hunt!",
-  from: ""                               // e.g. "From Bomba"
+  from: "From BombaRules"                               // e.g. "From Bomba"
 };
 /* ============================================================ */
 
@@ -628,11 +628,11 @@ document.addEventListener("keydown",e=>{ if(e.key==="Escape") $$(".ov.on").forEa
   if(isPhone()) $("#exportBtn").textContent="Save backup to OneDrive";
   if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(()=>{});
   if(navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(()=>{});
-  if(GIFT.from) $("#foot").textContent = GIFT.from + " · " + $("#foot").textContent;
+  if(GIFT.from) $("#foot").textContent = "A gift " + GIFT.from.replace(/^From/i,"from") + " · " + $("#foot").textContent;
   render();
   if(!settings.welcomed){
     $("#wTitle").textContent=GIFT.welcomeTitle;
-    $("#wMsg").textContent=GIFT.message + (GIFT.from?"\n\n— "+GIFT.from:"");
+    $("#wMsg").textContent=GIFT.message + (GIFT.from?"\n\n"+GIFT.from:"");
     $("#welcomeOv").classList.add("on");
     $("#wGo").onclick=async()=>{ $("#welcomeOv").classList.remove("on"); settings.welcomed=true; await DB.setKV("settings",settings); };
   }
