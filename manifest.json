@@ -1,6 +1,6 @@
 {
-  "name": "My Garage – Die-Cast Collection",
-  "short_name": "My Garage",
+  "name": "Jeff's Garage – Die-Cast Collection",
+  "short_name": "Jeff's Garage",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

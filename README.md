@@ -1,4 +1,4 @@
-# My Garage
+# Jeff's Garage
 
 A simple die-cast car collection tracker. Add cars with photos, keep a wishlist, see what the collection is worth, and save backups to OneDrive.
 
